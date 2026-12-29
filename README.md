@@ -9,6 +9,7 @@
 <img src="https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.0.21">
 <img src="https://img.shields.io/badge/network-none-15694B" alt="No network permission">
 <a href="https://github.com/chamione/ParcelHub/releases/latest"><img src="https://img.shields.io/github/v/release/chamione/ParcelHub?color=B8561F&label=release" alt="Latest release"></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/chamione/ParcelHub?color=4D6A8A" alt="License: Apache-2.0"></a>
 </p>
 
 <p>
@@ -116,7 +117,7 @@ ParcelHub 没有联网能力，也不收集任何数据。
 | 网络 | 不声明 `INTERNET` 与 `ACCESS_NETWORK_STATE`。ML Kit 的清单默认带入这两个权限，已在 `AndroidManifest.xml` 中用 `tools:node="remove"` 剔除，并用 `aapt2 dump permissions` 校验过发布包 |
 | 数据 | 取件记录、设置与统计保存在本机 `SharedPreferences`，卸载即清除；`allowBackup="false"`，`data_extraction_rules` 排除全部云备份与设备迁移 |
 | 截屏 | 控制中心截屏得到的整屏位图只在内存中处理，不写入任何文件；无障碍服务配置为 `canRetrieveWindowContent="false"`，只调用系统的 `takeScreenshot`，不读取界面内容、不监听输入 |
-| 第三方 SDK | 运行时依赖只有 ML Kit 离线识别库（中文 OCR、条码扫描），没有统计、广告或崩溃上报 SDK |
+| 第三方 SDK | 运行时依赖只有 ML Kit 离线识别库（中文 OCR、条码扫描），没有统计、广告或崩溃上报 SDK。ML Kit 的使用受其自身条款约束，其中个别组件会声明网络权限，本项目已将其从最终安装包中移除 |
 
 可选权限全部按需申请，不开启对应功能就不会弹出权限框：
 
@@ -283,4 +284,4 @@ e7334bfcad89173eaa53ca53d6a895625a33cd2b1ea3de05c3e6ca0b30804dfd  ParcelHub-v1.4
 
 - **参考对象**：早期需求中提供的参考 APK（取件快码 1.17）与几张同类产品截图，仅借鉴了「取件入口直达」的交互，以及版式、配色、信息层级与开关结构；品牌图标、启动图标、文案与整体实现均为 ParcelHub 自有。
 - **商标与图标**：6 个「去各平台取件」图标取自各 App 在 Google Play / App Store 公开的商店图标，仅用于识别入口；淘宝、天猫、拼多多、京东、抖音、快手、得物、唯品会、微信、菜鸟等名称与图标归各自权利人所有，本项目与上述平台没有任何官方关联。
-- **许可**：仓库暂未附带 `LICENSE` 文件，默认保留所有权利。如需在其他项目中使用代码，请先通过 [Issues](https://github.com/chamione/ParcelHub/issues) 联系。
+- **许可**：本项目以 [Apache License 2.0](LICENSE) 发布，可自由使用、修改与再分发（包括商用），但须保留许可证与版权声明，并保留涉及的文件改动说明；许可证不授予商标使用权，也不附带任何担保。许可证正文与版权归属见根目录的 [LICENSE](LICENSE) 文件。
