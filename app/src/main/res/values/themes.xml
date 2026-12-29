@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppTheme.Light.Base" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_page</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:colorPrimary">@color/nav_light</item>
+        <item name="android:colorPrimaryDark">@color/page_fallback</item>
+        <item name="android:colorAccent">@color/seg_accent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="AppTheme.Light" parent="AppTheme.Light.Base" />
+
+    <style name="AppTheme.Dark.Base" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_page_dark</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:colorPrimary">@color/nav_light_mode</item>
+        <item name="android:colorPrimaryDark">@color/page_fallback_dark</item>
+        <item name="android:colorAccent">@color/seg_accent_dark</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="AppTheme.Dark" parent="AppTheme.Dark.Base" />
+
+    <!-- 扫一扫：全屏深色 -->
+    <style name="AppTheme.Scan" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/scan_scrim</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- 底部弹层的透明窗口样式 -->
+    <style name="AppTheme.SheetDialog" parent="@android:style/Theme.Material.Light.Dialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowAnimationStyle">@style/SheetAnimation</item>
+        <item name="android:colorAccent">@color/brand_blue</item>
+    </style>
+
+    <style name="SheetAnimation" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
+    </style>
+
+    <!-- 控制中心截屏识别：透明的过渡 Activity（不遮挡、不压暗当前屏幕，截到的就是点按钮前的画面） -->
+    <style name="AppTheme.Capture" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowNoDisplay">false</item>
+    </style>
+
+    <!-- 设置中心整页的进入 / 退出动画：右侧滑入、向右滑出，下面的页面保持不动 -->
+    <style name="SettingsPageAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/settings_page_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/settings_page_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/settings_page_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/settings_page_out</item>
+    </style>
+
+    <!-- 右上角身份码弹出菜单的缩放 + 淡入动画 -->
+    <style name="QrMenuAnimation" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/qr_menu_in</item>
+        <item name="android:windowExitAnimation">@anim/qr_menu_out</item>
+    </style>
+</resources>

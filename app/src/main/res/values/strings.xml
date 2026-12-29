@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ParcelHub</string>
+
+    <!-- 底部导航 -->
+    <string name="tab_pending">待取</string>
+    <string name="tab_picked">已取</string>
+    <string name="tab_stats">统计</string>
+
+    <!-- 待取 / 已取 列表 -->
+    <string name="title_pending">待取（%1$d）</string>
+    <string name="title_picked">已取（%1$d）</string>
+    <string name="filter_all">全部</string>
+    <string name="tag_pickup">取件</string>
+    <string name="tag_food">取餐</string>
+    <string name="cd_add">添加取件码</string>
+    <string name="fab_add">添加</string>
+    <string name="empty_pending_title">还没有待取件</string>
+    <string name="empty_pending_sub">点右下角 + 添加，或到「统计 → 设置 → 识别与录入」开启截屏识别</string>
+    <string name="empty_picked_title">还没有已取的记录</string>
+    <string name="empty_picked_sub">在待取页点右边的圆圈，就会移到这里</string>
+    <string name="action_refresh_widget">刷新桌面组件</string>
+    <string name="action_clear_picked">清空已取记录</string>
+    <string name="confirm_clear_title">清空全部记录？</string>
+    <string name="confirm_clear_msg">待取和已取的所有取件码都会删除，无法恢复。</string>
+    <string name="confirm_clear_picked_msg">只会删除「已取」里的历史记录。</string>
+    <string name="confirm_ok">清空</string>
+    <string name="confirm_cancel">取消</string>
+    <string name="toast_widget_refreshed">桌面组件已刷新</string>
+    <string name="card_action_pick">标记为已取</string>
+    <string name="card_action_unpick">移回待取</string>
+    <string name="card_action_edit">编辑</string>
+    <string name="card_action_delete">删除</string>
+    <string name="card_action_copy">复制取件码</string>
+    <string name="toast_copied">已复制 %1$s</string>
+    <string name="toast_saved">已保存</string>
+    <string name="toast_added">已添加</string>
+    <string name="entries_hint">长按某一行可以隐藏 / 显示该入口</string>
+    <string name="entry_hidden">已隐藏</string>
+    <string name="entry_hidden_toast">已隐藏「%1$s」</string>
+    <string name="entry_shown_toast">已显示「%1$s」</string>
+    <string name="tutorial_ok">知道了</string>
+    <string name="help_title">使用帮助</string>
+    <string name="help_sub">一分钟了解 ParcelHub 的用法</string>
+    <string name="help_body">1. 取件码怎么来？\n在任意 App 里截图取件码页面，回到 ParcelHub 会自动识别；也可以点右下角的「+ 添加」，粘贴取件短信、从相册选截图或手动输入；扫一扫在首页右上角。\n\n2. 取到件之后？\n点卡片右边的圆圈，卡片会移到「已取」；在「已取」里再点一次可以移回待取。点卡片本身可以编辑、复制或删除。\n\n3. 设置在哪？\n在「统计」页右上角点齿轮图标进入设置：识别与录入、外观与卡片、取件提醒、入口与小组件、数据与关于，每一项都是独立的二级页面。\n\n4. 身份码和取件入口在哪？\n首页顶部的「查询快递」是 6 个平台的官方入口，点一下直达淘宝、拼多多、京东等 App 的待取页；身份码（淘宝 / 拼多多）在首页右上角的二维码图标里，点一下从右上角弹出菜单；完整的取件入口在「设置 → 入口与小组件 → 取件入口」，长按可以隐藏或显示。\n\n5. 卡片显示哪些信息？\n在「设置 → 外观与卡片」的「效果预览」里可以开关地址、快递公司、驿站、快递柜 / 货架，取件码永远显示，预览会实时变化。\n\n6. 桌面小组件\n长按桌面空白处 → 小组件 → ParcelHub，添加后可实时看到最新的待取件；显示内容在「设置 → 入口与小组件」里调整。</string>
+    <string name="help_close">关闭</string>
+    <string name="about_thanks">取件码解析规则参考了常见的驿站短信与取餐凭证格式，感谢每一位提供使用反馈的朋友。</string>
+    <string name="label_hint">例如：妈妈驿站 东门</string>
+    <string name="settings_entries_inline_desc">首页「查询快递」显示 6 个平台的快捷入口，点一下直达对应 App；身份码在首页右上角的二维码图标里。点「取件入口」可以管理全部入口（含身份码），长按可隐藏或显示。</string>
+    <string name="setting_entries_row">取件入口</string>
+    <string name="setting_entries_value">管理</string>
+    <string name="setting_reorder">入口顺序</string>
+    <string name="reorder_title">入口顺序</string>
+    <string name="reorder_sub">越靠上的入口越先显示在首页</string>
+    <string name="reset_order">恢复默认顺序</string>
+    <string name="entry_kind_code">身份码</string>
+    <string name="entry_kind_query">查件</string>
+    <string name="widget_preview_hint">真实效果会随你添加的取件码变化</string>
+    <string name="data_summary_empty">还没有任何取件码记录</string>
+
+    <!-- 卡片信息（设置里的效果预览与显示内容开关） -->
+    <string name="card_info_preview_title">效果预览</string>
+    <string name="card_info_sample_hint">示例记录，你的卡片会按这套显示设置渲染</string>
+    <string name="card_info_show_title">显示内容</string>
+    <string name="card_info_full">完整信息</string>
+    <string name="card_info_address">显示取件地址</string>
+    <string name="card_info_company">显示快递公司</string>
+    <string name="card_info_locker">显示快递柜 / 货架</string>
+    <string name="card_info_note">取件码永远显示。三项可同时开；「完整信息」等价于三项全开。</string>
+
+    <!-- 添加取件码菜单（右下角悬浮按钮） -->
+    <string name="add_menu_sub">推荐复制快递短信，最简单</string>
+    <string name="add_menu_paste_title">粘贴短信文字</string>
+    <string name="add_menu_paste_sub">复制快递通知后粘贴，自动识别</string>
+    <string name="add_menu_badge_recommend">推荐</string>
+    <string name="add_menu_gallery_title">从相册选截图</string>
+    <string name="add_menu_gallery_sub">适合习惯截图保存的用户</string>
+    <string name="add_menu_manual_title">手动输入</string>
+    <string name="add_menu_manual_sub">自己填写驿站和取件码</string>
+    <string name="add_menu_cancel">取消</string>
+    <string name="add_menu_text_ocr_title">文字识别</string>
+    <string name="add_menu_text_ocr_sub">粘贴或输入短信原文，逐项识别并修改取件信息</string>
+    <string name="action_text_add">手动输入</string>
+
+    <!-- 文字识别（短信原文逐项识别页） -->
+    <string name="sms_title">添加取件码</string>
+    <string name="sms_cancel">取消</string>
+    <string name="sms_add">添加</string>
+    <string name="sms_section_content">短信内容</string>
+    <string name="sms_status_ok">识别成功</string>
+    <string name="sms_status_none">未识别到取件码</string>
+    <string name="sms_status_idle">粘贴短信后自动识别</string>
+    <string name="sms_box_hint">粘贴或输入快递短信、取件通知…</string>
+    <string name="sms_paste_button">粘贴短信内容</string>
+    <string name="sms_section_info">取件信息</string>
+    <string name="sms_field_code_hint">例如 4-1-8663</string>
+    <string name="sms_field_company_hint">例如 极兔、顺丰</string>
+    <string name="sms_field_station_hint">例如 菜鸟驿站、小米有品</string>
+    <string name="sms_field_address_hint">例如 铂金湾12栋底商</string>
+    <string name="sms_field_tracking_hint">自动识别或填写</string>
+    <string name="sms_field_phone_hint">自动识别或填写</string>
+    <string name="sms_field_url_hint">自动识别或填写</string>
+    <string name="sms_empty_text">请先粘贴或输入短信内容</string>
+
+    <!-- 列表筛选 / 多选 -->
+    <string name="filter_sort_time">按时间</string>
+    <string name="filter_sort_desc_cd">当前最新在前，点一下改为最早在前</string>
+    <string name="filter_select_cd">多选</string>
+    <string name="select_mode_title">已选 %1$d 项</string>
+    <string name="select_all">全选</string>
+    <string name="select_none">取消全选</string>
+    <string name="select_done">完成</string>
+    <string name="batch_mark_taken">标记为已取</string>
+    <string name="batch_unpick">移回待取</string>
+    <string name="batch_delete">删除</string>
+    <string name="confirm_delete_title">删除选中的 %1$d 条记录？</string>
+    <string name="confirm_delete_msg">删除后无法恢复。</string>
+    <string name="toast_marked_n">已把 %1$d 条移到「已取」</string>
+    <string name="toast_unpicked_n">已把 %1$d 条移回「待取」</string>
+    <string name="toast_deleted_n">已删除 %1$d 条</string>
+    <string name="toast_select_none">请先选择记录</string>
+
+    <!-- 取件提醒 -->
+    <string name="setting_reminder_enabled">未取件定时提醒</string>
+    <string name="setting_reminder_enabled_desc">每天到点检查一次，还有待取件时发送通知提醒你</string>
+    <string name="setting_reminder_mode">提醒模式</string>
+    <string name="reminder_mode_normal">平时</string>
+    <string name="reminder_mode_holiday">休假</string>
+    <string name="setting_reminder_normal_time">平时提醒时间</string>
+    <string name="setting_reminder_holiday_time">休假提醒时间</string>
+    <string name="reminder_active_normal">当前按「平时」模式提醒：每天 %1$s</string>
+    <string name="reminder_active_holiday">当前按「休假」模式提醒：每天 %1$s</string>
+    <string name="reminder_off">提醒已关闭</string>
+    <string name="reminder_on_toast">已开启提醒：每天 %1$s</string>
+    <string name="reminder_off_toast">已关闭提醒</string>
+    <string name="reminder_notif_denied">未获得通知权限，到点可能收不到提醒</string>
+    <string name="reminder_channel_name">取件提醒</string>
+    <string name="reminder_channel_desc">还有待取件时的定时提醒</string>
+    <string name="reminder_notify_title">还有 %1$d 件快递待取</string>
+    <string name="reminder_notify_text_more">%1$s 等 %2$d 件</string>
+    <string name="reminder_time_set">提醒时间已改为 %1$s</string>
+
+    <!-- 设置（二级页面） -->
+    <string name="settings_title">设置</string>
+    <string name="settings_back">返回</string>
+    <string name="settings_hub_sub">所有设置只保存在这台设备上</string>
+    <string name="settings_page_capture_title">识别与录入</string>
+    <string name="settings_page_capture_sub">截屏识别、扫一扫与录入方式</string>
+    <string name="settings_page_appearance_title">外观与卡片</string>
+    <string name="settings_page_appearance_sub">深浅色主题、取件码展示风格与卡片显示内容</string>
+    <string name="settings_page_reminder_title">取件提醒</string>
+    <string name="settings_page_reminder_sub">未取件定时提醒的开关、模式与时间</string>
+    <string name="settings_page_entries_title">入口与小组件</string>
+    <string name="settings_page_entries_sub">首页入口管理、显示顺序与桌面小组件</string>
+    <string name="settings_page_data_title">数据与关于</string>
+    <string name="settings_page_data_sub">本机数据管理、使用帮助与版本信息</string>
+    <string name="settings_pinned_capture">截屏识别</string>
+    <string name="settings_scan_value">打开</string>
+    <string name="settings_scan_value_off">未开启</string>
+    <string name="settings_tile_status_on">已开启</string>
+    <string name="settings_tile_status_off">未开启</string>
+    <string name="settings_ocr_inline_desc">在「控制中心」添加快捷设置磁贴「截屏识别」：点一下截取当前屏幕并离线识别取件码，图片只留在内存，不保存到相册。</string>
+    <string name="setting_tile_enable">开启截屏识别服务</string>
+    <string name="setting_tile_enable_desc">仅用于控制中心「截屏识别」磁贴，第一次使用前开启一次</string>
+    <string name="setting_capture_howto">使用方法</string>
+    <string name="capture_howto_body">1. 打开控制中心（从屏幕顶部下滑两次），点「截屏识别」磁贴。第一次使用会提示先开启「ParcelHub 截屏识别」服务，按提示到「设置 → 无障碍」里打开即可（只需一次）。\n\n2. 在任意 App 里打开取件码页面，点磁贴后会截取当前屏幕并离线识别，弹出「识别结果」，核对后点「添加」即可。\n\n3. 截图只留在内存里用于文字识别，不会写入相册，也不会联网。\n\n4. 如果控制中心里还没有「截屏识别」磁贴，点控制中心的编辑（铅笔）按钮，把它从可用磁贴里拖出来即可。</string>
+    <string name="setting_ocr_screenshot_auto">截屏识别取件码 / 取餐码</string>
+    <string name="setting_ocr_screenshot_auto_desc">打开 App 时读取最近一张截图，自动识别取件码</string>
+    <string name="setting_text_recognize">文字识别</string>
+    <string name="setting_text_recognize_desc">粘贴或输入短信原文，逐项识别取件信息</string>
+    <string name="setting_text_recognize_value">打开</string>
+    <string name="setting_reminder_summary_on_normal">已开启，平时 %1$s</string>
+    <string name="setting_reminder_summary_on_holiday">已开启，休假 %1$s</string>
+    <string name="setting_reminder_summary_off">未开启</string>
+    <string name="settings_data_summary">待取 %1$d 条，已取 %2$d 条</string>
+    <string name="settings_entries_summary">已显示 %1$d / %2$d 个</string>
+    <string name="settings_privacy_row">隐私与权限</string>
+    <string name="settings_privacy_sub">不联网、不收集任何数据，权限按需申请</string>
+    <string name="setting_reminder_mode_tag">模式</string>
+    <string name="setting_reminder_current_tag"> ，当前模式</string>
+    <string name="setting_scan_desc">调用相机扫描取件码或二维码，只在本机离线识别</string>
+    <string name="setting_refresh_widget_desc">立即刷新桌面上的 ParcelHub 小组件</string>
+    <string name="tutorial_sub">截屏后回到 App 自动读取最近一张截图并离线识别</string>
+
+    <!-- 控制中心截屏识别 -->
+    <string name="tile_capture_label">截屏识别</string>
+    <string name="capture_failed">截屏识别失败，请重试</string>
+    <string name="capture_no_text">屏幕上没有识别到文字</string>
+    <string name="source_capture">控制中心截屏</string>
+    <string name="acc_service_label">ParcelHub 截屏识别</string>
+    <string name="acc_service_desc">仅用于控制中心「截屏识别」磁贴：把当前屏幕截到内存中离线识别取件码。不读取界面内容、不监听输入、不保存图片，应用没有联网权限。</string>
+    <string name="capture_enable_title">开启截屏识别服务</string>
+    <string name="capture_enable_sub">第一次使用前需要在系统设置里允许一次</string>
+    <string name="capture_enable_body">点击下方按钮会打开「设置 → 无障碍」，在「已下载的应用」里找到「ParcelHub 截屏识别」并开启，返回后即可自动识别。\n\n该服务只把当前屏幕截成内存图片用于本地文字识别，不会保存到相册，也不会联网。</string>
+    <string name="capture_enable_go">去开启</string>
+    <string name="tile_capture_sub_ready">点一下截屏识别取件码</string>
+    <string name="tile_capture_sub_disabled">请先在 ParcelHub 设置中开启</string>
+    <string name="sms_paste_empty">剪贴板里没有文字</string>
+    <string name="sms_added">已添加取件码</string>
+    <string name="setting_reminder_section_desc">每天到点检查一次，还有待取件时发通知提醒；可分别设置平时与休假的时间</string>
+    <string name="stats_overview_empty">还没有记录可以统计</string>
+    <string name="stats_overview_rate">完成率</string>
+    <string name="capture_need_android11">截屏识别需要 Android 11 及以上系统</string>
+    <string name="empty_filtered_title">没有符合条件的记录</string>
+    <string name="empty_filtered_sub">换个来源或类型标签试试</string>
+
+    <string name="ocr_recognizing">正在识别…</string>
+    <string name="toast_deleted">已删除</string>
+    <string name="toast_code_required">请填写完整的取件码数字</string>
+    <string name="edit_title_add">添加取件码</string>
+    <string name="edit_title_edit">编辑取件码</string>
+    <string name="field_station">驿站 / 门店</string>
+    <string name="field_station_hint">例如：集贤路144、菜鸟驿站</string>
+    <string name="field_code">取件码</string>
+    <string name="field_code_hint">例如：31-7-5190</string>
+    <string name="field_locker">快递柜 / 货架（选填）</string>
+    <string name="field_locker_hint">例如：2号柜、A3 货架</string>
+    <string name="field_type">类型</string>
+    <string name="field_type_pickup">取件</string>
+    <string name="field_type_food">取餐</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- 取件码解析 -->
+    <string name="parse_pickup">识别到 %1$d 个取件码</string>
+    <string name="parse_none">没有识别到取件码</string>
+    <string name="parse_failed">识别失败，请重试</string>
+    <string name="clipboard_empty">剪贴板里没有文字</string>
+
+    <!-- 统计 -->
+    <string name="stats_title">统计</string>
+    <string name="stats_subtitle">全部由本机记录计算，不会上传</string>
+    <string name="stat_pending">待取</string>
+    <string name="stat_picked">已取</string>
+    <string name="stat_total">累计</string>
+    <string name="stats_range_week">近 7 天</string>
+    <string name="stats_range_month">近 30 天</string>
+    <string name="stats_range_all">全部</string>
+    <string name="stats_taken">取件完成 %1$d 件</string>
+    <string name="stats_pending_left">还有 %1$d 件待取</string>
+    <string name="stats_empty">选中的时间范围内还没有记录</string>
+    <string name="stats_by_day">每日已取</string>
+    <string name="stats_by_type">按类型</string>
+    <string name="stats_busiest">取件最多的一天</string>
+    <string name="stats_busiest_value">%1$s，%2$d 件</string>
+    <string name="stats_none">—</string>
+    <string name="stats_avg">日均 %.1f 件</string>
+    <string name="stats_privacy">统计只在本机计算，不会上传任何数据</string>
+    <string name="stats_overview">总览</string>
+    <string name="stats_overview_sub">按快递公司 / 品牌统计全部记录</string>
+    <string name="stats_total_count">总件数</string>
+    <string name="stats_other">其他</string>
+    <string name="stats_heatmap_title">取件热力图</string>
+    <string name="stats_heatmap_sub">最近 12 周每天取走的件数，颜色越深取件越多</string>
+    <string name="stats_heatmap_less">少</string>
+    <string name="stats_heatmap_more">多</string>
+
+    <!-- 设置 -->
+    <string name="setting_scan_value">打开</string>
+    <string name="setting_reorder_value">调整</string>
+    <string name="style_label_sample">自定义名称</string>
+    <string name="source_screenshot">截屏识别</string>
+    <string name="source_gallery">相册截图</string>
+    <string name="source_clipboard">剪贴板</string>
+    <string name="source_scan">扫一扫</string>
+    <string name="toast_taken">已移到「已取」</string>
+    <string name="setting_scan">扫一扫</string>
+    <string name="setting_appearance">外观</string>
+    <string name="mode_light">浅色</string>
+    <string name="mode_dark">深色</string>
+    <string name="mode_system">系统</string>
+    <string name="setting_ocr_view">查看教程</string>
+    <string name="setting_code_style">取件码展示风格</string>
+    <string name="style_plain">默认</string>
+    <string name="style_label">自定义名称</string>
+    <string name="style_label_desc">名称会显示在每张取件卡片的顶部</string>
+    <string name="style_soft">柔和</string>
+    <string name="widget_section_title">小组件</string>
+    <string name="widget_section_desc">将组件添加到桌面，实时查看快递信息</string>
+    <string name="setting_widget_pending">组件显示待取取件码</string>
+    <string name="setting_widget_pending_desc">组件上实时展示最新的待取件与地址</string>
+    <string name="setting_widget_address">小组件显示地址</string>
+    <string name="setting_widget_address_desc">在取件码下方显示驿站 / 门店</string>
+    <string name="setting_clear_all">清空全部记录</string>
+    <string name="setting_clear_picked">清空已取记录</string>
+    <string name="about_title">关于 ParcelHub</string>
+    <string name="about_version">版本 1.4.2，纯本地取件码聚合</string>
+    <string name="about_line1">应用没有联网权限，不收集任何数据。相机、图片与通知权限只在用到对应功能时才申请。</string>
+    <string name="about_ocr_note">文字识别使用随安装包内置的端侧模型，全程在本机离线完成。</string>
+    <string name="about_line2">取件码、统计与所有设置只保存在这台设备上，卸载即清除。</string>
+
+    <!-- 教程 -->
+    <string name="tutorial_title">截屏识别取件码</string>
+    <string name="tutorial_body">1. 在淘宝、拼多多、京东、抖音等 App 里打开取件码页面并截屏。\n\n2. 回到 ParcelHub，会自动读取最近一张新截图并离线识别取件码；也可以点右下角「+ 添加」里的「从相册选截图」手动触发。\n\n3. 识别结果以列表展示，可逐条修改后再点「添加」。\n\n识别全部在本机完成，图片不会上传。</string>
+    <string name="ocr_result_title">识别结果</string>
+    <string name="ocr_result_empty">没有识别到取件码，可以手动输入。</string>
+    <string name="ocr_result_hint">核对驿站和取件码，点类型标签可切换 取件 / 取餐</string>
+    <string name="stats_unknown">暂无记录可以统计</string>
+    <string name="ocr_add_n">添加 %1$d 条</string>
+    <string name="ocr_retry">重新识别</string>
+    <string name="ocr_picked_added">已添加 %1$d 条</string>
+
+    <!-- 扫一扫 -->
+    <string name="scan_title">扫一扫</string>
+    <string name="scan_hint">把取件码条形码或二维码放进框里</string>
+    <string name="scan_permission_title">需要相机权限才能扫一扫</string>
+    <string name="scan_permission_msg">只用于扫码识别，不会录屏，也不会联网。也可以改用「截屏识别」或手动输入。</string>
+    <string name="scan_permission_grant">去授权</string>
+    <string name="scan_result_title">扫码结果</string>
+    <string name="scan_copy">复制</string>
+    <string name="scan_close">关闭</string>
+    <string name="scan_camera_failed">无法打开相机，请检查相机是否被占用</string>
+
+    <!-- 取件入口 -->
+    <string name="entries_title">取件入口</string>
+    <string name="entries_subtitle">点一下直达对应 App，长按可以隐藏或显示</string>
+    <string name="home_section_code">身份码</string>
+    <string name="home_section_query">去各平台取件</string>
+    <string name="qr_menu_title">身份码</string>
+    <string name="qr_menu_hint">点一下直达 App</string>
+    <string name="home_empty_entries">首页入口已全部隐藏，点这里去「设置 → 入口与小组件 → 取件入口」重新显示</string>
+
+    <!-- 入口 -->
+    <string name="entry_taobao_code">淘宝身份码</string>
+    <string name="entry_pdd_code">拼多多身份码</string>
+    <string name="entry_taobao_pending">淘宝待取</string>
+    <string name="entry_pdd_pending">拼多多待取</string>
+    <string name="entry_jd_pending">京东待取</string>
+    <string name="entry_douyin_pending">抖音待取</string>
+    <string name="entry_kuaishou_pending">快手待取</string>
+    <string name="entry_dewu_pending">得物待取</string>
+    <string name="sub_code">驿站扫码出示</string>
+    <string name="sub_package">查看待取包裹</string>
+    <string name="sub_order">查看订单物流</string>
+
+    <!-- 打开后的引导提示 -->
+    <string name="guide_open_taobao_pending">已打开淘宝待取列表，下拉可刷新</string>
+    <string name="guide_open_pdd_pending">已打开多多驿站包裹列表</string>
+    <string name="guide_open_jd_pending">已打开京东订单列表，点开订单查看物流</string>
+    <string name="guide_open_douyin">已打开抖音订单列表，可看待收货与物流</string>
+    <string name="guide_open_kuaishou">已打开快手小店订单列表</string>
+    <string name="guide_open_dewu">已打开得物订单列表</string>
+    <string name="toast_no_app">暂时无法打开%1$s</string>
+
+    <!-- 桌面小组件 -->
+    <string name="widget_name">ParcelHub 取件码</string>
+    <string name="widget_desc">桌面上实时查看待取件与取件码</string>
+    <string name="widget_empty_title">暂无待取件</string>
+    <string name="widget_empty_sub">截图或手动添加取件码后会显示在这里</string>
+    <string name="widget_more">还有 %1$d 件待取</string>
+    <string name="widget_today">今日新增 %1$d 件</string>
+    <string name="widget_today_zero">今日新增 0 件</string>
+    <string name="widget_off_title">组件不显示待取件</string>
+    <string name="widget_off_sub">在 ParcelHub 的「设置 → 入口与小组件」里可以重新开启</string>
+    <string name="widget_open">打开 ParcelHub</string>
+    <string name="widget_sun">晴</string>
+    <string name="widget_moon">夜</string>
+</resources>

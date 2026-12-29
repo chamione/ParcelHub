@@ -1,0 +1,22 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+build/
+/app/build/
+local.properties
+*.iml
+.idea/
+captures/
+
+# 签名材料：请自行妥善保管，丢失后将无法覆盖安装同一应用
+keystore.properties
+keystore/
+
+# 本地构建产物（APK 通过 GitHub Releases 发布，不进仓库）
+/dist/
+
+# 工具与系统文件
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

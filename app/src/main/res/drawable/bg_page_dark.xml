@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- 深色墨面：与胶带墨色同色相 -->
+    <gradient
+        android:angle="270"
+        android:endColor="#ff0e1216"
+        android:startColor="#ff141b21"
+        android:type="linear" />
+</shape>

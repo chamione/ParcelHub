@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== 浅色 · 纸面层次 ===== -->
+    <color name="card_white">#fffffefb</color>
+    <color name="page_fallback">#fff4f1ec</color>
+    <color name="field_bg">#fff0ece5</color>
+    <color name="divider_soft">#ffe9e4dc</color>
+    <color name="sheet_light">#fffffefb</color>
+    <color name="line_light">#ffdcd7cf</color>
+    <!-- 主文字：墨色 -->
+    <color name="text_primary">#ff15171b</color>
+    <color name="text_secondary">#ff666c77</color>
+    <color name="text_tertiary">#ff959ba5</color>
+
+    <!-- ===== 深色 · 墨黑纸面 ===== -->
+    <color name="card_dark">#ff1b1e22</color>
+    <color name="page_fallback_dark">#ff121417</color>
+    <color name="field_dark">#ff252a30</color>
+    <color name="divider_dark">#ff2a3037</color>
+    <color name="sheet_dark">#ff1d2024</color>
+    <color name="line_dark">#ff2c3239</color>
+    <color name="text_primary_dark">#ffeef0f3</color>
+    <color name="text_secondary_dark">#ff9aa2ad</color>
+    <color name="text_tertiary_dark">#ff6c727c</color>
+
+    <!-- ===== 主色：胶带墨色（浅色墨底琥珀字 / 深色浅墨底深字） ===== -->
+    <color name="ink_light">#ff16242d</color>
+    <color name="ink_on_light">#fffbb565</color>
+    <color name="ink_dark">#ffedf1f6</color>
+    <color name="ink_on_dark">#ff17242d</color>
+
+    <!-- ===== 状态色：待取 = 琥珀，已取 = 松绿，危险 = 砖红 ===== -->
+    <color name="cork_light">#ffb8561f</color>
+    <color name="cork_dark">#ffef8f57</color>
+    <color name="cork_bg_light">#fffbe7d8</color>
+    <color name="cork_bg_dark">#ff3a2a1d</color>
+    <color name="moss_light">#ff15694b</color>
+    <color name="moss_dark">#ff63c79a</color>
+    <color name="moss_bg_light">#ffdff2e7</color>
+    <color name="moss_bg_dark">#ff16302a</color>
+    <color name="danger_light">#ffc4372c</color>
+    <color name="danger_dark">#ffff7b6e</color>
+    <color name="danger_bg_light">#fffde8e4</color>
+    <color name="danger_bg_dark">#ff3a2020</color>
+
+    <!-- ===== 牛皮纸标签色：取件码的「面单」底 ===== -->
+    <color name="paper_label_light">#fff6ead9</color>
+    <color name="paper_label_dark">#ff2a2320</color>
+
+    <!-- ===== 悬浮底部导航 ===== -->
+    <color name="nav_light">#fffffefb</color>
+    <color name="nav_text_inactive">#ff8b8f97</color>
+    <color name="nav_dark_mode">#ffedf1f6</color>
+    <color name="nav_light_mode">#ff262b31</color>
+    <color name="nav_text_inactive_dark">#ff7c838c</color>
+
+    <!-- ===== 分段控件 ===== -->
+    <color name="seg_track">#ffeae5dd</color>
+    <color name="seg_track_dark">#ff262b31</color>
+    <color name="seg_accent">#ff16242d</color>
+    <color name="seg_accent_dark">#ffedf1f6</color>
+    <color name="seg_accent_text">#fffbb565</color>
+    <color name="seg_accent_text_dark">#ff16242d</color>
+
+    <!-- ===== 图标与链接 ===== -->
+    <color name="brand_blue">#ff4a7cf0</color>
+    <color name="link_blue">#ff1f6fd0</color>
+    <color name="link_blue_dark">#ff7fb0f5</color>
+    <color name="icon_blue">#ff2f6fd6</color>
+    <color name="icon_orange">#ffd0702a</color>
+    <color name="icon_purple">#ff6b5bd6</color>
+    <color name="icon_green">#ff1b8a5a</color>
+    <color name="icon_pink">#ffcf4f76</color>
+    <color name="icon_blue_light">#ff4a8fe6</color>
+    <color name="icon_blue_dark">#ff6aa5ec</color>
+    <color name="icon_orange_dark">#fff08e4f</color>
+    <color name="icon_purple_dark">#ff9a8df2</color>
+    <color name="icon_green_dark">#ff5cc592</color>
+    <color name="icon_pink_dark">#fff07a9c</color>
+    <color name="switch_off_track_dark">#ff353b42</color>
+
+    <!-- ===== 扫一扫与小组件 ===== -->
+    <color name="scan_scrim">#e60b0d12</color>
+    <color name="widget_text">#ffffffff</color>
+    <color name="widget_sub">#d9ffffff</color>
+
+    <!-- ===== 启动图标 ===== -->
+    <color name="ic_launcher_bg">#ffd0623d</color>
+</resources>

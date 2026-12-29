@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 浅色 / 深色两套调色板：由 ThemeManager 在 Activity 主题上叠加，Palette.of() 读取后统一驱动代码构建的界面 -->
+    <declare-styleable name="Palette">
+        <attr name="cPage" format="color" />
+        <attr name="cSheet" format="color" />
+        <attr name="cCard" format="color" />
+        <attr name="cField" format="color" />
+        <attr name="cTextPrimary" format="color" />
+        <attr name="cTextSecondary" format="color" />
+        <attr name="cTextTertiary" format="color" />
+        <attr name="cDivider" format="color" />
+        <attr name="cAccent" format="color" />
+        <attr name="cSegTrack" format="color" />
+        <attr name="cSegAccent" format="color" />
+        <attr name="cSegAccentText" format="color" />
+        <attr name="cNavBg" format="color" />
+        <attr name="cNavActive" format="color" />
+        <attr name="cNavInactive" format="color" />
+        <attr name="cTagBg" format="color" />
+        <attr name="cTagText" format="color" />
+        <attr name="cCode" format="color" />
+        <attr name="cLink" format="color" />
+        <attr name="cSwitchOn" format="color" />
+        <attr name="cSwitchOff" format="color" />
+        <attr name="cSwitchThumb" format="color" />
+        <attr name="cIconBlue" format="color" />
+        <attr name="cIconOrange" format="color" />
+        <attr name="cIconPurple" format="color" />
+        <attr name="cIconGreen" format="color" />
+        <attr name="cIconPink" format="color" />
+        <attr name="cIconBlueLight" format="color" />
+        <attr name="cCork" format="color" />
+        <attr name="cCorkBg" format="color" />
+        <attr name="cMoss" format="color" />
+        <attr name="cMossBg" format="color" />
+        <attr name="cDanger" format="color" />
+        <attr name="cDangerBg" format="color" />
+        <attr name="cPaperLabel" format="color" />
+        <attr name="cLine" format="color" />
+    </declare-styleable>
+
+    <style name="ThemeOverlay.ParcelHub" parent="" />
+
+    <style name="ThemeOverlay.ParcelHub.Light">
+        <item name="cPage">@color/page_fallback</item>
+        <item name="cSheet">@color/sheet_light</item>
+        <item name="cCard">@color/card_white</item>
+        <item name="cField">@color/field_bg</item>
+        <item name="cTextPrimary">@color/text_primary</item>
+        <item name="cTextSecondary">@color/text_secondary</item>
+        <item name="cTextTertiary">@color/text_tertiary</item>
+        <item name="cDivider">@color/divider_soft</item>
+        <item name="cAccent">@color/ink_light</item>
+        <item name="cSegTrack">@color/seg_track</item>
+        <item name="cSegAccent">@color/seg_accent</item>
+        <item name="cSegAccentText">@color/seg_accent_text</item>
+        <item name="cNavBg">@color/nav_light</item>
+        <item name="cNavActive">@color/ink_light</item>
+        <item name="cNavInactive">@color/nav_text_inactive</item>
+        <item name="cTagBg">@color/ink_light</item>
+        <item name="cTagText">@color/ink_on_light</item>
+        <item name="cCode">@color/ink_light</item>
+        <item name="cLink">@color/link_blue</item>
+        <item name="cSwitchOn">@color/ink_light</item>
+        <item name="cSwitchOff">#ffd6d0c5</item>
+        <item name="cSwitchThumb">@color/sheet_light</item>
+        <item name="cIconBlue">@color/icon_blue</item>
+        <item name="cIconOrange">@color/icon_orange</item>
+        <item name="cIconPurple">@color/icon_purple</item>
+        <item name="cIconGreen">@color/icon_green</item>
+        <item name="cIconPink">@color/icon_pink</item>
+        <item name="cIconBlueLight">@color/icon_blue_light</item>
+        <item name="cCork">@color/cork_light</item>
+        <item name="cCorkBg">@color/cork_bg_light</item>
+        <item name="cMoss">@color/moss_light</item>
+        <item name="cMossBg">@color/moss_bg_light</item>
+        <item name="cDanger">@color/danger_light</item>
+        <item name="cDangerBg">@color/danger_bg_light</item>
+        <item name="cPaperLabel">@color/paper_label_light</item>
+        <item name="cLine">@color/line_light</item>
+    </style>
+
+    <style name="ThemeOverlay.ParcelHub.Dark">
+        <item name="cPage">@color/page_fallback_dark</item>
+        <item name="cSheet">@color/sheet_dark</item>
+        <item name="cCard">@color/card_dark</item>
+        <item name="cField">@color/field_dark</item>
+        <item name="cTextPrimary">@color/text_primary_dark</item>
+        <item name="cTextSecondary">@color/text_secondary_dark</item>
+        <item name="cTextTertiary">@color/text_tertiary_dark</item>
+        <item name="cDivider">@color/divider_dark</item>
+        <item name="cAccent">@color/ink_dark</item>
+        <item name="cSegTrack">@color/seg_track_dark</item>
+        <item name="cSegAccent">@color/seg_accent_dark</item>
+        <item name="cSegAccentText">@color/seg_accent_text_dark</item>
+        <item name="cNavBg">@color/sheet_dark</item>
+        <item name="cNavActive">@color/nav_dark_mode</item>
+        <item name="cNavInactive">@color/nav_text_inactive_dark</item>
+        <item name="cTagBg">#ff2d343c</item>
+        <item name="cTagText">@color/ink_on_light</item>
+        <item name="cCode">@color/text_primary_dark</item>
+        <item name="cLink">@color/link_blue_dark</item>
+        <item name="cSwitchOn">@color/ink_dark</item>
+        <item name="cSwitchOff">@color/switch_off_track_dark</item>
+        <item name="cSwitchThumb">#ff17242d</item>
+        <item name="cIconBlue">@color/icon_blue_dark</item>
+        <item name="cIconOrange">@color/icon_orange_dark</item>
+        <item name="cIconPurple">@color/icon_purple_dark</item>
+        <item name="cIconGreen">@color/icon_green_dark</item>
+        <item name="cIconPink">@color/icon_pink_dark</item>
+        <item name="cIconBlueLight">@color/icon_blue_dark</item>
+        <item name="cCork">@color/cork_dark</item>
+        <item name="cCorkBg">@color/cork_bg_dark</item>
+        <item name="cMoss">@color/moss_dark</item>
+        <item name="cMossBg">@color/moss_bg_dark</item>
+        <item name="cDanger">@color/danger_dark</item>
+        <item name="cDangerBg">@color/danger_bg_dark</item>
+        <item name="cPaperLabel">@color/paper_label_dark</item>
+        <item name="cLine">@color/line_dark</item>
+    </style>
+</resources>
