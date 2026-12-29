@@ -39,6 +39,7 @@
         <attr name="cDangerBg" format="color" />
         <attr name="cPaperLabel" format="color" />
         <attr name="cLine" format="color" />
+        <attr name="cDangerSolid" format="color" />
     </declare-styleable>
 
     <style name="ThemeOverlay.ParcelHub" parent="" />
@@ -79,6 +80,7 @@
         <item name="cDanger">@color/danger_light</item>
         <item name="cDangerBg">@color/danger_bg_light</item>
         <item name="cPaperLabel">@color/paper_label_light</item>
+        <item name="cDangerSolid">@color/danger_solid_light</item>
         <item name="cLine">@color/line_light</item>
     </style>
 
@@ -118,6 +120,7 @@
         <item name="cDanger">@color/danger_dark</item>
         <item name="cDangerBg">@color/danger_bg_dark</item>
         <item name="cPaperLabel">@color/paper_label_dark</item>
+        <item name="cDangerSolid">@color/danger_solid_dark</item>
         <item name="cLine">@color/line_dark</item>
     </style>
 </resources>

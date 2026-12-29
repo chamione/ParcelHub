@@ -111,12 +111,34 @@ object ParcelStore {
         WidgetUpdater.refresh(context)
     }
 
-    fun delete(context: Context, id: Long) {
+    /**
+     * 删除一条记录；返回它原来在存储列表中的位置（没找到返回 -1）。
+     * 滑动删除后的「撤回」用这个位置把记录原位插回。
+     */
+    fun delete(context: Context, id: Long): Int {
         val list = load(context)
-        if (list.removeAll { it.id == id }) {
-            save(context, list)
-            WidgetUpdater.refresh(context)
+        val idx = list.indexOfFirst { it.id == id }
+        if (idx < 0) return -1
+        list.removeAt(idx)
+        save(context, list)
+        WidgetUpdater.refresh(context)
+        return idx
+    }
+
+    /**
+     * 把一条记录快照原样写回：id 已存在则原位覆盖（撤回「标记已取 / 移回待取」），
+     * 不存在则插回 [index] 位置（撤回删除；index 无效时放回末尾）。
+     */
+    fun restore(context: Context, parcel: Parcel, index: Int = -1) {
+        val list = load(context)
+        val idx = list.indexOfFirst { it.id == parcel.id }
+        when {
+            idx >= 0 -> list[idx] = parcel
+            index in 0..list.size -> list.add(index, parcel)
+            else -> list.add(parcel)
         }
+        save(context, list)
+        WidgetUpdater.refresh(context)
     }
 
     fun clearAll(context: Context) {

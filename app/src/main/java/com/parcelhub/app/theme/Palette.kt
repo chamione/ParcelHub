@@ -46,6 +46,8 @@ data class Palette(
     val dangerBg: Int,
     val paperLabel: Int,
     val line: Int,
+    /** 滑动删除动作层：危险红实心底（上面的图标 / 文字用 Ui.onColor 取米白）。 */
+    val dangerSolid: Int,
 ) {
     companion object {
         fun of(context: Context): Palette {
@@ -93,6 +95,7 @@ data class Palette(
                 dangerBg = c(R.attr.cDangerBg),
                 paperLabel = c(R.attr.cPaperLabel),
                 line = c(R.attr.cLine),
+                dangerSolid = c(R.attr.cDangerSolid),
             )
         }
     }

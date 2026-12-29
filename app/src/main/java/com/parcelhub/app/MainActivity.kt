@@ -36,6 +36,9 @@ import com.parcelhub.app.ui.home.FloatingNav
 import com.parcelhub.app.ui.home.HomeEntriesView
 import com.parcelhub.app.ui.home.ParcelCard
 import com.parcelhub.app.ui.home.QrMenu
+import com.parcelhub.app.ui.home.SwipeCard
+import com.parcelhub.app.ui.home.SwipeDirection
+import com.parcelhub.app.ui.home.UndoBar
 import com.parcelhub.app.ui.matchWidth
 import com.parcelhub.app.ui.settings.SettingsActivity
 import com.parcelhub.app.ui.settings.SettingsPage
@@ -75,12 +78,18 @@ class MainActivity : Activity() {
     private var fab: LinearLayout? = null
     private var fabLp: FrameLayout.LayoutParams? = null
     private var fabH = 0
+    // 滑动后的撤回浮窗：只在屏幕上停 3 秒，token 防止旧计时器关掉新浮窗
+    private var undoBar: UndoBar? = null
+    private var undoLp: FrameLayout.LayoutParams? = null
+    private var undoToken = 0
+    private val undoHide = Runnable { dismissUndo(undoToken, restoreFab = true) }
     private var padLeft = 0
     private var padRight = 0
     private var insetsBottom = 0
 
     // 待取 / 已取
     private val cardViews = HashMap<Long, ParcelCard>()
+    private val swipeViews = HashMap<Long, SwipeCard>()
     // 列表：按时间排序（true 最新在前）与来源筛选（null 全部 / Platforms.OTHER 其他 / 具体平台名）
     private var sortNewestFirst = true
     private var sourceFilter: String? = null
@@ -108,6 +117,8 @@ class MainActivity : Activity() {
         private const val REQ_PICK_IMAGE = 101
         private const val REQ_CAPTURE_PERMISSION = 102
         private const val REQ_SCAN = 103
+        /** 滑动 / 删除后的撤回浮窗在屏幕上停留的时长。 */
+        private const val UNDO_SHOW_MS = 3000L
         /** 从控制中心截屏识别弹层里点「手动输入」/ 编辑时带过来：打开主界面并弹出添加取件码弹层。 */
         const val EXTRA_OPEN_MANUAL = "open_manual"
         const val EXTRA_OPEN_MANUAL_CODE = "open_manual_code"
@@ -221,6 +232,14 @@ class MainActivity : Activity() {
             batchLp.bottomMargin = dp(88f) + insetsBottom
             batchBar?.layoutParams = batchLp
         }
+        // 撤回浮窗：停在底部导航上方，左右各 20dp（浮窗出现时加号会让位，两者不会同屏重叠）
+        val uLp = this.undoLp
+        if (uLp != null) {
+            uLp.leftMargin = dp(20f) + left
+            uLp.rightMargin = dp(20f) + right
+            uLp.bottomMargin = dp(80f) + insetsBottom
+            undoBar?.layoutParams = uLp
+        }
         // 标题栏已经直接吃掉了状态栏 + 自身高度，列表从标题栏下沿开始
         scroll.setPadding(left, insetsSafeTop() + dp(54f), right, 0)
         // 内容底部留出导航胶囊 + 悬浮加号的空间
@@ -271,6 +290,14 @@ class MainActivity : Activity() {
         handleOpenManual(intent)
     }
 
+    override fun onDestroy() {
+        undoToken++
+        window.decorView.removeCallbacks(undoHide)
+        undoBar = null
+        undoLp = null
+        super.onDestroy()
+    }
+
     /** 控制中心截屏识别弹层 →「手动输入 / 编辑」：切到待取并直接弹出添加 / 编辑弹层。 */
     private fun handleOpenManual(intent: Intent?) {
         if (intent?.getBooleanExtra(EXTRA_OPEN_MANUAL, false) != true) return
@@ -291,13 +318,17 @@ class MainActivity : Activity() {
     // ======================= 页面骨架 =======================
 
     private fun renderTab(newTab: Int) {
-        tab = newTab
-        if (tab != newTab) {
-            // 切换标签页时退出多选
+        val tabSwitch = tab != newTab
+        if (tabSwitch) {
+            // 切换标签页时退出多选；滑动留下的撤回浮窗还停在屏幕上（切换标签页不打断它）
             selectionMode = false
             selectedIds.clear()
         }
+        tab = newTab
         cardViews.clear()
+        swipeViews.clear()
+        // 进入多选时收起撤回浮窗：它和批量操作栏在同一位置，会互相遮挡
+        if (selectionMode) dismissUndo(undoToken, restoreFab = false)
         topBar?.let { runCatching { rootFrame.removeView(it) } }
         topBar = null
         topScrim?.let { runCatching { rootFrame.removeView(it) } }
@@ -341,7 +372,147 @@ class MainActivity : Activity() {
             navLp = nlp
         }
         nav?.select(tab)
+        // 已取页不加「+ 添加」；有撤回浮窗在屏幕上时加号也让位（浮窗和它在同一带）
+        fab?.visibility = if (tab == TAB_PICKED || undoBar != null) View.INVISIBLE else View.VISIBLE
         applyInsets(0, 0)
+    }
+
+    // ======================= 卡片滑动与撤回浮窗 =======================
+
+    /** 只刷新数据、不改变标签页 / 筛选条件时的重建：保留列表滚动位置，滑走的卡片不会把页面拉回顶部。 */
+    private fun rerenderKeepScroll() {
+        val y = scroll.scrollY
+        renderTab(tab)
+        scroll.post { scroll.scrollTo(0, y) }
+    }
+
+    /** 滑动松手：右滑 = 标记已取，左滑 = 删除；两种操作都会在底部弹出 3 秒的撤回浮窗。 */
+    private fun onCardSwiped(p: Parcel, dir: SwipeDirection) {
+        if (dir == SwipeDirection.RIGHT) {
+            if (p.taken) {
+                // 已取页右滑：状态不会再变，直接重建列表，卡片回到原位
+                rerenderKeepScroll()
+                toast(getString(R.string.toast_cant_take_again))
+                return
+            }
+            ParcelStore.setTaken(this, p.id, true)
+            rerenderKeepScroll()
+            showUndo(parcel = p.copy(taken = true, takenAt = System.currentTimeMillis()), deleted = false, index = -1)
+        } else {
+            val index = ParcelStore.delete(this, p.id)
+            if (index < 0) {
+                rerenderKeepScroll()
+                return
+            }
+            rerenderKeepScroll()
+            showUndo(parcel = p, deleted = true, index = index)
+        }
+    }
+
+    /**
+     * 在底部导航上方弹出一张 3 秒的撤回浮窗（替换掉上一张）。
+     * 浮窗与「+ 添加」同为底部悬浮层，出现时先让加号让位，消失后恢复。
+     * [index] 是删除前记录在存储里的下标，撤回删除时原位插回。
+     */
+    private fun showUndo(parcel: Parcel, deleted: Boolean, index: Int) {
+        val old = undoBar
+        undoBar = null
+        undoLp = null
+        old?.let { bar ->
+            rootFrame.removeCallbacks(undoHide)
+            bar.animate().translationY(dp(14f).toFloat()).alpha(0f).setDuration(120).withEndAction {
+                runCatching { rootFrame.removeView(bar) }
+            }.start()
+        }
+        undoToken++
+        val token = undoToken
+
+        val bar = UndoBar(
+            this, pal, parcel, index, deleted,
+            onTap = { undoBarTap(parcel, deleted, index, token) },
+            onCopy = { undoCodeCopy(parcel, token) },
+            onUndo = { undoAction(parcel, deleted, index, token) },
+        )
+        val lp = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.BOTTOM,
+        ).also {
+            it.leftMargin = dp(20f) + padLeft
+            it.rightMargin = dp(20f) + padRight
+            it.bottomMargin = dp(80f) + insetsBottom
+        }
+        // 新浮窗从下方滑入，叠在导航与加号上面
+        bar.translationY = dp(14f).toFloat()
+        bar.alpha = 0f
+        rootFrame.addView(bar, lp)
+        undoBar = bar
+        undoLp = lp
+        bar.animate().translationY(0f).alpha(1f).setDuration(180).start()
+
+        // 加号让位：和浮窗同一高度，会互相遮挡
+        fab?.visibility = View.INVISIBLE
+
+        rootFrame.postDelayed(undoHide, UNDO_SHOW_MS)
+    }
+
+    /**
+     * 收起浮窗并恢复加号。token 保护：只有当前这一张浮窗的计时器 / 回调才能收起它，
+     * 已经换成新浮窗时旧计时器不会误关新浮窗。
+     */
+    private fun dismissUndo(token: Int, restoreFab: Boolean) {
+        if (token != undoToken) return
+        val bar = undoBar ?: return
+        undoBar = null
+        undoLp = null
+        rootFrame.removeCallbacks(undoHide)
+        bar.animate().translationY(dp(14f).toFloat()).alpha(0f).setDuration(140).withEndAction {
+            runCatching { rootFrame.removeView(bar) }
+        }.start()
+        if (restoreFab) restoreFab()
+    }
+
+    private fun restoreFab() {
+        // 待取页正常显示；已取页不提供「+ 添加」；多选时不显示
+        if (tab == TAB_PENDING && !selectionMode) fab?.visibility = View.VISIBLE
+    }
+
+    /** 单击浮窗：进入编辑页；删除的记录先原位恢复（以防用户还要继续改），关闭时列表会重新渲染。 */
+    private fun undoBarTap(parcel: Parcel, deleted: Boolean, index: Int, token: Int) {
+        dismissUndo(token, restoreFab = true)
+        if (token != undoToken) return
+        if (deleted) {
+            // 先把记录恢复再打开编辑：编辑保存时会按 id 原位覆盖，取消则列表也已恢复正确
+            ParcelStore.restore(this, parcel, index)
+            rerenderKeepScroll()
+        }
+        val existing = ParcelStore.load(this).firstOrNull { it.id == parcel.id }
+        if (existing == null) {
+            toast(getString(R.string.toast_deleted))
+            rerenderKeepScroll()
+            return
+        }
+        EditSheet.show(this, pal, existing) { rerenderKeepScroll() }
+    }
+
+    /** 双击取件码小框：复制取件码。 */
+    private fun undoCodeCopy(parcel: Parcel, token: Int) {
+        dismissUndo(token, restoreFab = true)
+        if (token != undoToken) return
+        SheetKit.copyToClipboard(this, "取件码", parcel.code)
+        toast(getString(R.string.toast_copied, parcel.code))
+    }
+
+    /** 点「撤回」：已取 → 改回待取；删除 → 原位插回。 */
+    private fun undoAction(parcel: Parcel, deleted: Boolean, index: Int, token: Int) {
+        dismissUndo(token, restoreFab = true)
+        if (token != undoToken) return
+        if (deleted) {
+            ParcelStore.restore(this, parcel, index)
+        } else {
+            ParcelStore.setTaken(this, parcel.id, false)
+        }
+        rerenderKeepScroll()
+        toast(getString(R.string.toast_undone))
     }
 
     // ======================= 待取 / 已取 =======================
@@ -600,12 +771,11 @@ class MainActivity : Activity() {
             content.addView(empty, matchWidth().also { it.topMargin = dp(18f); it.leftMargin = dp(22f); it.rightMargin = dp(22f) })
         } else {
             for (p in sorted) {
-                val card = ParcelCard(this)
-                card.bind(p, pal, style, customLabel, cardInfo)
-                val lp = matchWidth().also { it.topMargin = dp(12f); it.leftMargin = dp(22f); it.rightMargin = dp(22f) }
-                card.layoutParams = lp
                 if (selectionMode) {
-                    // 多选模式：卡片右侧换成方框勾选，点整张卡片或方框都切换选中
+                    // 多选模式：普通卡片（不启用滑动），右侧换成方框勾选，点整张卡片或方框都切换选中
+                    val card = ParcelCard(this)
+                    card.bind(p, pal, style, customLabel, cardInfo)
+                    card.layoutParams = matchWidth().also { it.topMargin = dp(12f); it.leftMargin = dp(22f); it.rightMargin = dp(22f) }
                     val isSel = p.id in selectedIds
                     card.check.visibility = View.GONE
                     val box = ImageView(this)
@@ -623,12 +793,19 @@ class MainActivity : Activity() {
                         Ui.ripple(this, pal.card, 20f, if (pal.dark) 0x1fffffff else 0x0f000000, 1f, pal.line)
                     }
                     card.setOnClickListener { toggleSelection(p.id) }
+                    content.addView(card)
+                    cardViews[p.id] = card
                 } else {
-                    card.setOnClickListener { showCardActions(p) }
-                    card.check.setOnClickListener { toggleTaken(p, card) }
+                    // 普通模式：可滑动卡片，右滑标记已取 / 左滑删除
+                    val sk = SwipeCard(this, pal) { dir -> onCardSwiped(p, dir) }
+                    sk.card.bind(p, pal, style, customLabel, cardInfo)
+                    sk.layoutParams = matchWidth().also { it.topMargin = dp(10f); it.leftMargin = dp(20f); it.rightMargin = dp(20f) }
+                    sk.card.setOnClickListener { showCardActions(p, sk) }
+                    sk.card.check.setOnClickListener { toggleTaken(p, sk) }
+                    content.addView(sk)
+                    swipeViews[p.id] = sk
+                    cardViews[p.id] = sk.card
                 }
-                content.addView(card)
-                cardViews[p.id] = card
             }
         }
 
@@ -728,24 +905,26 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 点右侧圆圈：待取 → 已取（卡片淡出后移走）；已取 → 待取。 */
-    private fun toggleTaken(p: Parcel, card: ParcelCard) {
+    /** 点右侧圆圈：待取 → 已取（卡片淡出后移走，底部给 3 秒撤回浮窗）；已取 → 待取。 */
+    private fun toggleTaken(p: Parcel, sk: SwipeCard) {
         val nowTaken = !p.taken
-        card.check.isEnabled = false
-        card.check.bind(nowTaken, pal.accent)
+        sk.card.check.isEnabled = false
+        sk.card.check.bind(nowTaken, pal.accent)
         if (nowTaken) {
-            card.animate().alpha(0f).translationX(dp(36f).toFloat()).setDuration(260).withEndAction {
+            val now = System.currentTimeMillis()
+            sk.settleRemoval {
                 ParcelStore.setTaken(this, p.id, true)
-                renderTab(tab)
-            }.start()
+                rerenderKeepScroll()
+                showUndo(parcel = p.copy(taken = true, takenAt = now), deleted = false, index = -1)
+            }
             toast(getString(R.string.toast_taken))
         } else {
             ParcelStore.setTaken(this, p.id, false)
-            renderTab(tab)
+            rerenderKeepScroll()
         }
     }
 
-    private fun showCardActions(p: Parcel) {
+    private fun showCardActions(p: Parcel, sk: SwipeCard) {
         val sheet = BottomSheet(this, pal)
         val preview = Ui.tv(this, p.code, 28f, pal.textPrimary, bold = true)
         preview.gravity = Gravity.CENTER
@@ -762,8 +941,17 @@ class MainActivity : Activity() {
         }
         sheet.row(getString(if (p.taken) R.string.card_action_unpick else R.string.card_action_pick), null, R.drawable.ic_check, pal.iconGreen) {
             sheet.dialog.dismiss()
-            ParcelStore.setTaken(this, p.id, !p.taken)
-            renderTab(tab)
+            if (!p.taken) {
+                val now = System.currentTimeMillis()
+                sk.settleRemoval {
+                    ParcelStore.setTaken(this, p.id, true)
+                    rerenderKeepScroll()
+                    showUndo(parcel = p.copy(taken = true, takenAt = now), deleted = false, index = -1)
+                }
+            } else {
+                ParcelStore.setTaken(this, p.id, false)
+                rerenderKeepScroll()
+            }
         }
         sheet.row(getString(R.string.card_action_edit), null, R.drawable.ic_row_doc, pal.iconPurple) {
             sheet.dialog.dismiss()
@@ -771,11 +959,16 @@ class MainActivity : Activity() {
         }
         sheet.row(getString(R.string.card_action_delete), null, R.drawable.ic_row_box, pal.danger, labelColor = pal.danger) {
             sheet.dialog.dismiss()
-            ParcelStore.delete(this, p.id)
-            toast(getString(R.string.toast_deleted))
-            renderTab(tab)
+            sk.settleRemoval { deleteAndOfferUndo(p) }
         }
         sheet.show()
+    }
+
+    /** 菜单里删除：卡片淡出后从存储删掉，并用撤回浮窗给出 3 秒的后悔时间。 */
+    private fun deleteAndOfferUndo(p: Parcel) {
+        val index = ParcelStore.delete(this, p.id)
+        rerenderKeepScroll()
+        if (index >= 0) showUndo(parcel = p, deleted = true, index = index)
     }
 
     private fun showAddMenu() {

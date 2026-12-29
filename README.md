@@ -32,9 +32,11 @@ ParcelHub 是一个纯本地的 Android 取件码聚合 App。底部只有 **待
 
 - 悬浮的纸片胶囊导航：**待取 / 已取 / 统计**；顶部固定标题栏按状态栏高度留白，背后有「实底 + 下沿渐隐」的纸面遮罩，列表滚动时内容从标题下方柔和淡出。
 - 参照快递面单的卡片：快递公司 + 类型标签、时间、取件地址、可选的「快递柜 / 货架」小胶囊；虚线撕线下方是牛皮纸色面单块上的大号特粗取件码。右侧状态圆圈点一下即可在待取 / 已取之间切换，卡片会压暗并把取件码面单换成浅灰底。
+- **卡片滑动手势**：右滑把包裹标记为已取，左滑删除（滑动途中卡片抬起、背后露出对应的「已取」/「删除」操作色块，超过 30% 宽度或快速甩动即触发）；手势与右键保留的点击操作并存，垂直滚动不受影响。
 - **全部 / 取件 / 取餐** 过滤标签；按时间正序 / 倒序；按来源平台筛选（淘宝、天猫、京东商城、拼多多、抖音、快手、得物、唯品会、小米有品、美团、饿了么，没有平台记录的归「其他」）。
 - 多选模式：全选 / 取消全选，批量「标记为已取」「移回待取」「删除」（删除前有确认框）。
 - 点卡片弹出操作面板：复制取件码、标记为已取 / 移回待取、编辑、删除。
+- **撤回浮窗**：右滑 / 左滑、点状态圆圈或操作面板里改状态、删除之后，底部弹出 3 秒的撤回浮窗，显示刚才的结果与取件码：点「撤回」撤销（已取改回待取、删除的记录原位插回），**单击浮窗进入编辑页，双击取件码小框复制取件码**；停留在底部 3 秒后浮窗自动收起。
 
 ### 录入方式
 
@@ -103,6 +105,10 @@ ParcelHub 是一个纯本地的 Android 取件码聚合 App。底部只有 **待
     <td align="center"><img src="docs/screenshots/settings-dark.png" width="230" alt="设置中心（深色）"><br><sub>设置中心 · 深色</sub></td>
     <td align="center"><img src="docs/screenshots/recognize-dark.png" width="230" alt="文字识别（深色）"><br><sub>文字识别 · 深色</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/swipe-delete-light.png" width="230" alt="左滑删除"><br><sub>左滑删除 · 浅色</sub></td>
+    <td align="center"><img src="docs/screenshots/swipe-undo-light.png" width="230" alt="撤回浮窗"><br><sub>右滑已取后的撤回浮窗</sub></td>
+  </tr>
 </table>
 <p align="center"><img src="docs/screenshots/widget.png" width="300" alt="桌面小组件"><br><sub>桌面小组件（4×2，暂无待取件的状态）</sub></p>
 
@@ -130,7 +136,7 @@ ParcelHub 没有联网能力，也不收集任何数据。
 
 ## 设计语言
 
-v1.4.2 起整体视觉以「包装纸 / 快递面单」为母题，颜色全部取自应用图标里的那只牛皮纸快递箱：**墨色（胶带）是唯一的主色，琥珀表示待取，松绿表示已取，牛皮纸标签色用来承载取件码**。界面全部是原生 View，颜色统一来自 `attrs.xml` 的 `ThemeOverlay.ParcelHub.Light / Dark` 与 `theme/Palette.kt`。
+v1.4.3 起整体视觉以「包装纸 / 快递面单」为母题，颜色全部取自应用图标里的那只牛皮纸快递箱：**墨色（胶带）是唯一的主色，琥珀表示待取，松绿表示已取，牛皮纸标签色用来承载取件码**。界面全部是原生 View，颜色统一来自 `attrs.xml` 的 `ThemeOverlay.ParcelHub.Light / Dark` 与 `theme/Palette.kt`。
 
 | 角色 | 浅色 | 深色 |
 | --- | --- | --- |
@@ -140,25 +146,25 @@ v1.4.2 起整体视觉以「包装纸 / 快递面单」为母题，颜色全部�
 | 牛皮纸标签（取件码面单块） | `#F6EAD9` | `#2A2320` |
 | 待取 | `#B8561F`（浅底 `#FBE7D8`） | `#EF8F57`（浅底 `#3A2A1D`） |
 | 已取 | `#15694B`（浅底 `#DFF2E7`） | `#63C79A`（浅底 `#16302A`） |
-| 危险 / 删除 | `#C4372C` | `#FF7B6E` |
+| 危险 / 删除 | `#C4372C`（实底 `#C4372C`） | `#FF7B6E`（实底 `#B8554A`） |
 
-- **形态**：面单卡片 20dp 圆角 + 1dp 细描边 + 极轻投影，卡片内小胶囊 8dp、分段控件 10dp、弹层 26dp；虚线撕线与牛皮纸面单块模拟快递面单；统计数字卡是一张三联面单，用 1dp 撕线分格；底部导航是带细描边的纸片胶囊。
+- **形态**：面单卡片 20dp 圆角 + 1dp 细描边 + 极轻投影，卡片内小胶囊 8dp、分段控件 10dp、弹层 26dp；虚线撕线与牛皮纸面单块模拟快递面单；统计数字卡是一张三联面单，用 1dp 撕线分格；底部导航是带细描边的纸片胶囊；滑动卡片的「已取 / 删除」操作色块与撤回浮窗沿用同一套圆角与描边。
 - **统计配色**：圆环图与来源筛选共用一组低饱和色板（墨蓝 `#1F4E79`、陶土橙 `#B8561F`、松绿 `#15694B`、葡萄紫 `#8A4FA8`、玫红 `#C2477A`、青 `#2A8A99`、赭金 `#D39A1E`、石板蓝 `#4D6A8A`，另有砖红 / 苔绿 / 蓝紫 / 石墨灰），超过 8 段合并为米灰「其他」`#B8B2A6`。
 - **字体**：系统中文字体；页面标题 30sp 粗体，取件码 `sans-serif-black`、20–31sp 自动字号。
 
 ## 技术栈
 
 - **语言与界面**：Kotlin 2.0.21 + 原生 Android View（全部界面用代码在 `ui/` 分包里构建，无 Compose、无 AppCompat）
-- **SDK**：`minSdk 26` / `targetSdk 35` / `compileSdk 35`；`applicationId` 与 `namespace` 为 `com.parcelhub.app`；当前 `versionCode 7` / `versionName 1.4.2`
+- **SDK**：`minSdk 26` / `targetSdk 35` / `compileSdk 35`；`applicationId` 与 `namespace` 为 `com.parcelhub.app`；当前 `versionCode 8` / `versionName 1.4.3`
 - **构建**：AGP 8.8.1、Gradle 8.10.2（通过 Wrapper，无需预装 Gradle）、JDK 17
 - **离线识别**：ML Kit `text-recognition-chinese:16.0.1`（中文 OCR）与 `barcode-scanning:17.3.0`（条码扫描）。均为 bundled 版本，模型随 APK 打包，不依赖 Google Play 服务下载模型——这也是 APK 约 67 MB 的原因
-- **测试**：JUnit 4.13.2，29 个单元测试覆盖解析、数据编解码、统计、入口排序、主题与提醒
+- **测试**：JUnit 4.13.2，34 个单元测试覆盖解析、数据编解码、统计、入口排序、主题、提醒与滑动手势判定
 
 ## 项目结构
 
 ```
 ParcelHub/
-├── app/src/main/java/com/parcelhub/app/      60 个 Kotlin 源文件，按职责分包
+├── app/src/main/java/com/parcelhub/app/      63 个 Kotlin 源文件，按职责分包
 │   ├── MainActivity.kt            主界面：待取 / 已取列表、筛选排序与多选、添加与卡片操作、OCR 与扫码结果处理
 │   ├── MainActivityHooks.kt       设置页与主界面之间的一次性交还信号（外观重建 / 文字识别 / 扫码结果）
 │   ├── data/                      数据层（纯 Kotlin + SharedPreferences）
@@ -182,14 +188,15 @@ ParcelHub/
 │   └── ui/                        全部界面（原生 View，代码构建）
 │       ├── Ui.kt / Extensions.kt / CommonViews.kt   公共绘制、布局扩展、小段标题与空状态
 │       ├── component/             ToggleView 开关、Segmented 分段控件、DashedLine 虚线
-│       ├── home/                  ParcelCard、CheckCircle、FloatingNav、HomeEntriesView、QrMenu
+│       ├── home/                  ParcelCard、CheckCircle、SwipeCard（右滑已取 / 左滑删除）、UndoBar（撤回浮窗）、
+│       │                          SwipeRule（手势判定）、FloatingNav、HomeEntriesView、QrMenu
 │       ├── sheet/                 BottomSheet 容器、SheetKit、AddMenuSheet、EditSheet、OcrResultSheet、
 │       │                          SmsRecognizeSheet、InfoSheets
 │       ├── stats/                 StatsView + RingChartView / HeatmapView / DailyBarChart / ChartColors
 │       └── settings/              SettingsActivity + SettingsNavigator 页面栈 + SettingsHubPage 与 5 个 *SettingsPage
 ├── app/src/main/res/              颜色 / 文案 / 主题 / 图标 / 小组件布局（仅保留被引用的资源）
-├── app/src/test/java/…            7 个测试文件、29 个单元测试
-│   └── parser/ data/ links/ theme/ reminder/
+├── app/src/test/java/…            8 个测试文件、34 个单元测试
+│   └── parser/ data/ links/ theme/ reminder/ ui/home/
 ├── docs/screenshots/              README 截图
 ├── tools/
 │   ├── generate_assets.py         由 tools/icon_sources 生成启动图标与 6 个官方 App 图标
@@ -217,19 +224,19 @@ flowchart LR
 
 ## 下载与安装
 
-前往 [Releases](https://github.com/chamione/ParcelHub/releases) 下载最新 APK（当前为 [`ParcelHub-v1.4.2-debug.apk`](https://github.com/chamione/ParcelHub/releases/tag/v1.4.2)），或直接安装到已连接的设备：
+前往 [Releases](https://github.com/chamione/ParcelHub/releases) 下载最新 APK（当前为 [`ParcelHub-v1.4.3-debug.apk`](https://github.com/chamione/ParcelHub/releases/tag/v1.4.3)），或直接安装到已连接的设备：
 
 ```powershell
-adb install -r ParcelHub-v1.4.2-debug.apk
+adb install -r ParcelHub-v1.4.3-debug.apk
 ```
 
 - **系统要求**：Android 8.0（API 26）及以上；APK 内含 `arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64` 原生库。
 - **签名说明**：Release 中的 APK 使用 Android 调试密钥（debug 签名），适合个人安装体验，不适合正式分发。以后若换用 release 签名包，由于签名不同，需要先卸载 debug 包才能安装。
-- **体积**：约 67 MB（70,263,581 字节），因为中文 OCR 与条码识别模型随包内置。
+- **体积**：约 67 MB（69,763,945 字节），因为中文 OCR 与条码识别模型随包内置。
 - **校验（SHA-256）**：
 
 ```text
-e7334bfcad89173eaa53ca53d6a895625a33cd2b1ea3de05c3e6ca0b30804dfd  ParcelHub-v1.4.2-debug.apk
+f062c2bc1ce982cf42a5ed46dedac83530ccd14ca3f565b0850aaefd5c562b2a  ParcelHub-v1.4.3-debug.apk
 ```
 
 ## 从源码构建

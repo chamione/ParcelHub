@@ -46,6 +46,9 @@
     <!-- ===== 牛皮纸标签色：取件码的「面单」底 ===== -->
     <color name="paper_label_light">#fff6ead9</color>
     <color name="paper_label_dark">#ff2a2320</color>
+    <!-- 滑动删除动作层：危险红实心底，上面的图标 / 文字取 Ui.onColor（米白） -->
+    <color name="danger_solid_light">#ffc4372c</color>
+    <color name="danger_solid_dark">#ffb8554a</color>
 
     <!-- ===== 悬浮底部导航 ===== -->
     <color name="nav_light">#fffffefb</color>

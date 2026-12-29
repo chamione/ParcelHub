@@ -32,6 +32,16 @@
     <string name="card_action_edit">编辑</string>
     <string name="card_action_delete">删除</string>
     <string name="card_action_copy">复制取件码</string>
+    <string name="card_swipe_taken">已取</string>
+    <string name="card_swipe_delete">删除</string>
+    <string name="undo_taken">已标记为已取</string>
+    <string name="undo_unpicked">已移回待取</string>
+    <string name="undo_deleted">已删除</string>
+    <string name="undo_action">撤回</string>
+    <string name="undo_action_cd">撤回刚才的操作</string>
+    <string name="toast_undone">已撤回</string>
+    <string name="undo_code_hint">双击复制取件码</string>
+    <string name="toast_cant_take_again">这条已经是已取状态</string>
     <string name="toast_copied">已复制 %1$s</string>
     <string name="toast_saved">已保存</string>
     <string name="toast_added">已添加</string>
@@ -284,7 +294,7 @@
     <string name="setting_clear_all">清空全部记录</string>
     <string name="setting_clear_picked">清空已取记录</string>
     <string name="about_title">关于 ParcelHub</string>
-    <string name="about_version">版本 1.4.2，纯本地取件码聚合</string>
+    <string name="about_version">版本 1.4.3，纯本地取件码聚合</string>
     <string name="about_line1">应用没有联网权限，不收集任何数据。相机、图片与通知权限只在用到对应功能时才申请。</string>
     <string name="about_ocr_note">文字识别使用随安装包内置的端侧模型，全程在本机离线完成。</string>
     <string name="about_line2">取件码、统计与所有设置只保存在这台设备上，卸载即清除。</string>
